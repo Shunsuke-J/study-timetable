@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>今日の勉強タイムテーブル</title>
+<title>12/6 勉強タイムテーブル</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
@@ -17,7 +17,7 @@
 --bd:light-dark(rgba(24,24,27,.09),rgba(255,255,255,.08));--glass:light-dark(rgb(255 255 255/.66),rgb(22 22 27/.6));
 --sh:light-dark(0 1px 2px rgba(24,24,27,.04),0 1px 2px rgba(0,0,0,.35)),light-dark(0 12px 28px -16px rgba(24,24,27,.18),0 12px 28px -16px rgba(0,0,0,.6));
 --acc:light-dark(#e11d48,#fb7185);--ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);
---bio:#14a05a;--math:#1e63e9;--phy:#f08a00;--eng:#e5393b;--life:light-dark(#8a8a93,#6f6f78)}
+--bio:#14a05a;--ecom:#0891b2;--math:#1e63e9;--phy:#f08a00;--eng:#e5393b;--life:light-dark(#8a8a93,#6f6f78)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
@@ -77,6 +77,9 @@ ol{list-style:none;margin:0;padding:0}
 .sj{font-size:13px;font-weight:800;color:var(--k);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .n{display:block;font-size:17px;font-weight:800;line-height:1.35}
 .d{display:block;font-size:13px;color:var(--mut)}.d em{font-style:normal;font-weight:800;color:var(--k)}
+.em{display:block;margin:4px 0 2px;padding:4px 10px;border-radius:8px;background:color-mix(in srgb,var(--k) 14%,transparent);color:var(--k);font-weight:800;font-size:14px;line-height:1.4}
+.rest .t b{font-size:15px;color:var(--mut)}.rest .t span{display:none}.rest .dot{width:10px;height:10px;margin-left:-5px;top:12px;border-width:2px}
+.rest .face{padding:2px 12px 2px 16px}.rest .open{min-height:34px}.rest .sj{display:none}.rest .n{font-size:14px;color:var(--mut);display:inline}.rest .d{display:inline;margin-left:6px}.rest .card{margin-bottom:8px}
 .life .face{background:transparent;box-shadow:none;border-style:dashed}.life .n{font-weight:500}
 .s-done .open{opacity:.5}.s-done .n{text-decoration:line-through}
 /* ステータスバッジ */
@@ -145,7 +148,7 @@ details ul{margin:0 0 14px;padding-left:1.2em;color:var(--dim);font-size:15px}
 <body>
 <div class="wrap">
   <header class="hd">
-    <h1>今日の勉強タイムテーブル<small id="hsub"></small></h1>
+    <h1>12/6 勉強タイムテーブル<small id="hsub"></small></h1>
     <div class="ring" aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="bgc" cx="24" cy="24" r="20"/><circle class="fg" id="ringfg" cx="24" cy="24" r="20" pathLength="100" stroke-dasharray="0 100"/></svg><b id="ringtx"></b></div>
   </header>
   <section class="bento" id="bento" aria-live="polite"></section>
@@ -176,29 +179,37 @@ details ul{margin:0 0 14px;padding-left:1.2em;color:var(--dim);font-size:15px}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"></div>
 <div class="dlg" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgT">
   <h2 id="dlgT">最初の予定に戻しますか？</h2>
-  <p>順番と時間を、14:00〜23:00 の最初の形に戻します。チェックはそのまま残ります。</p>
+  <p>順番と時間を、9:00 開始・23:00 就寝の最初の形に戻します。チェックはそのまま残ります。</p>
   <div class="btns"><button type="button" id="dlgNo">やめる</button><button type="button" id="dlgYes" class="pri" style="--k:var(--acc)">戻す</button></div>
 </div>
 <script>
 {
-const START=14*60,GOAL=23*60;
+const START=9*60,GOAL=23*60;
+const R={m:5,k:"life",s:"休憩",n:"休憩",life:1,rest:1};
 const base=[
- {m:60,k:"bio",s:"生物",n:"基本問題4ページの暗記",x:"1回目"},
- {m:50,k:"math",s:"数A",n:"見開き 1ページ目"},
- {m:50,k:"math",s:"数A",n:"見開き 2ページ目"},
- {m:50,k:"math",s:"数A",n:"見開き 3ページ目"},
- {m:40,k:"phy",s:"物理",n:"プリント1枚"},
- {m:50,k:"eng",s:"論表",n:"L5"},
+ {m:90,k:"math",s:"数Ⅰ",n:"ワーク 前半"},
+ {...R},
+ {m:90,k:"math",s:"数Ⅰ",n:"ワーク 後半",x:"ここで1周"},
+ {m:55,k:"life",n:"昼食",life:1},
+ {m:90,k:"phy",s:"物理",n:"プリント"},
+ {...R},
+ {m:60,k:"eng",s:"論表",n:"L5"},
+ {...R},
+ {m:60,k:"eng",s:"論表",n:"L6"},
+ {...R},
+ {m:60,k:"ecom",s:"英コミュ",n:"英コミュ"},
  {m:60,k:"life",n:"夕食",life:1},
- {m:80,k:"bio",s:"生物",n:"範囲を1周"},
+ {m:120,k:"bio",s:"生物",n:"ワーク1周",em:"90分でどんどん解いて終わらせる！"},
+ {...R},
+ {m:70,k:"life",s:"予備",n:"遅れた分の取り戻し・見直し",life:1},
  {m:40,k:"life",n:"お風呂",life:1},
- {m:60,k:"bio",s:"生物",n:"基本問題4ページの暗記",x:"2回目・仕上げ"}
+ {m:20,k:"life",n:"寝る準備",life:1,x:"23:00 就寝"}
 ];
-const N=base.length,KEY="tt-v3",study=base.map((r,i)=>i).filter(i=>!base[i].life);
+const N=base.length,KEY="tt-2026-12-06",study=base.map((r,i)=>i).filter(i=>!base[i].life);
 /* dur・done は科目ごと、at（今から始めるで決めた開始時刻）は何番目の枠かごとに持つ */
 const fresh=()=>({order:base.map((r,i)=>i),dur:base.map(r=>r.m),at:{},done:{}});
 let st=fresh(),hist=[],filter="all",sheetId=null,moved=-1;
-try{const v=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("tt-v2")||"null");
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");
  if(v&&Array.isArray(v.dur)&&v.dur.length===N){st={...fresh(),...v};if(!Array.isArray(st.order)||st.order.length!==N)st.order=fresh().order}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const hm=v=>{v=((v%1440)+1440)%1440;return Math.floor(v/60)+":"+String(v%60).padStart(2,"0")};
@@ -217,7 +228,7 @@ function render(){
  const pl=plan(),now=nowMin(),end=pl[N-1].to,over=end-GOAL;
  const doneN=study.filter(i=>st.done[i]).length;
  /* ヘッダー */
- $("hsub").textContent=`終わりの予定 ${hm(end)}${over>0?`（${over}分おそい）`:""}`;
+ $("hsub").textContent=`就寝の予定 ${hm(end)}${over>0?`（${over}分おそい）`:""}`;
  $("ringfg").setAttribute("stroke-dasharray",`${doneN/study.length*100} 100`);$("ringfg").style.opacity=doneN?1:0;$("ringtx").textContent=`${doneN}/${study.length}`;
  /* ベントー */
  const cur=pl.find(x=>now>=x.f&&now<x.to),next=pl.find(x=>x.f>now&&(base[x.id].life||!st.done[x.id]));
@@ -230,19 +241,19 @@ function render(){
   big=`<div class="tile big" style="--k:var(--${r.k})"><div class="lb">次にやること</div><div class="v">${label(next.id)}</div><div class="cd"><b>${hm(next.f)}</b> から${next.f>now?`（あと ${next.f-now}分）`:""}</div></div>`}
  else big=`<div class="tile big" style="--k:var(--acc)"><div class="lb">予定の時間</div><div class="v">予定の時間が終わりました</div><div class="cd">残っている科目は「残りだけ」で見られます</div></div>`;
  $("bento").innerHTML=big+
-  `<div class="tile${over>0?" over":""}"><div class="lb">終わりの予定</div><div class="v">${hm(end)}</div><div class="lb">${over>0?`23:00 より ${over}分 おそい`:over<0?`23:00 より ${-over}分 早い`:"予定どおり"}</div></div>`+
+  `<div class="tile${over>0?" over":""}"><div class="lb">就寝の予定</div><div class="v">${hm(end)}</div><div class="lb">${over>0?`23:00 より ${over}分 おそい`:over<0?`23:00 より ${-over}分 早い`:"予定どおり"}</div></div>`+
   `<div class="tile"><div class="lb">残りの勉強</div><div class="v">${Math.floor(left/60)}<small>時間</small>${left%60}<small>分</small></div><div class="lb">${study.length-doneN}科目</div></div>`;
  /* タイムライン */
  const rows=pl.filter(x=>filter==="all"||(!base[x.id].life&&!st.done[x.id]));
  $("list").innerHTML=rows.length?rows.map((x,i)=>{
   const r=base[x.id],s=stateOf(x,now),diff=st.dur[x.id]-r.m;
-  return `<li class="row s-${s}${r.life?" life":""}${x.id===moved?" moved":""}" style="--k:var(--${r.k});--i:${i}" id="row${x.id}">
+  return `<li class="row s-${s}${r.life?" life":""}${r.rest?" rest":""}${x.id===moved?" moved":""}" style="--k:var(--${r.k});--i:${i}" id="row${x.id}">
  <div class="t"><b>${hm(x.f)}</b><span>〜${hm(x.to)}</span></div><div class="rail"><i class="dot"></i></div>
  <div class="card" data-id="${x.id}">${r.life?"":`<div class="under">${st.done[x.id]?"まだにする":"終わった！"}</div>`}
   <div class="face"><button type="button" class="open" data-open="${x.id}" aria-label="${label(x.id)} の操作を開く">
    <span class="sj">${r.s||"生活"}<span class="badge">${BADGE[s]}</span></span>
    <span class="n">${r.n}</span>
-   <span class="d">${r.x?r.x+"・":""}${st.dur[x.id]}分${diff?`<em>（予定より${diff>0?"＋":"−"}${Math.abs(diff)}分）</em>`:""}</span></button>
+   ${r.em?`<span class="em">${r.em}</span>`:""}<span class="d">${r.x?r.x+"・":""}${st.dur[x.id]}分${diff?`<em>（予定より${diff>0?"＋":"−"}${Math.abs(diff)}分）</em>`:""}</span></button>
   ${r.life?"":`<button type="button" class="ck" data-ck="${x.id}" aria-pressed="${!!st.done[x.id]}" aria-label="${label(x.id)} を終えた"><i></i></button>`}</div></div></li>`}).join("")
   :`<li class="empty"><b>残りはありません</b>今日の勉強は全部終わりました。<br><button type="button" id="showAll">すべてを見る</button></li>`;
  $("fab").hidden=!cur;
@@ -263,7 +274,7 @@ function toggleDone(id){
 function renderSheet(pl){
  const x=(pl||plan()).find(y=>y.id===sheetId),r=base[x.id],sh=$("sheet");
  sh.style.setProperty("--k",`var(--${r.k})`);
- sh.innerHTML=`<div class="grab"></div><div class="sj" style="color:var(--k)">${r.s||"生活"}</div><h2 id="shTitle">${r.n}</h2>
+ sh.innerHTML=`<div class="grab"></div><div class="sj" style="color:var(--k)">${r.s||"生活"}</div><h2 id="shTitle">${r.n}</h2>${r.em?`<p class="em" style="margin-top:6px">${r.em}</p>`:""}
  <p class="when">${hm(x.f)}〜${hm(x.to)}・${x.p+1}番目</p>
  <div class="sec"><button type="button" class="wide pri" data-a="go">今から始める（${hm(Math.floor(nowMin()/5)*5)}）</button></div>
  <div class="sec"><div class="lb">長さ</div><div class="step"><button type="button" data-a="minus" ${st.dur[x.id]<=10?"disabled":""} aria-label="10分短く">−10</button><output>${st.dur[x.id]}分</output><button type="button" data-a="plus" aria-label="10分長く">＋10</button></div></div>
