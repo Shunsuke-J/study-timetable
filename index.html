@@ -1,351 +1,336 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>12/6 勉強タイムテーブル</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>今日の勉強タイムテーブル</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-/* VOICE: 明るく、すっきり。スマホで一目で「今やること」と「あと何分」が分かる
-   IDEA: 参考の UI カタログの部品（すりガラスの固定ヘッダー・ベントー・タイムライン・ボトムシート・スナックバー…）で組んだ時間割アプリ
-   PICTURE: 縦のタイムライン。線の上の点が今の科目で脈打ち、カードは右へスワイプで完了
-   COLOUR and TYPE: カタログの無彩色（#f7f7f8 / #0c0c0f）とガラス、科目色（生物=緑・数A=青・物理=橙・論表=赤）、M PLUS Rounded 1c
-   LAYOUT: 1カラム。固定ヘッダー → ベントーの統計カード → セグメント → タイムライン → 使い方 → 戻すボタン */
-:root{color-scheme:light dark;
---bg:light-dark(#f7f7f8,#0c0c0f);--el:light-dark(#ffffff,#141418);--ink:light-dark(#18181b,#f4f4f5);--dim:light-dark(#52525b,#c4c4cc);--mut:light-dark(#8a8a93,#8b8b95);
---bd:light-dark(rgba(24,24,27,.09),rgba(255,255,255,.08));--glass:light-dark(rgb(255 255 255/.66),rgb(22 22 27/.6));
---sh:light-dark(0 1px 2px rgba(24,24,27,.04),0 1px 2px rgba(0,0,0,.35)),light-dark(0 12px 28px -16px rgba(24,24,27,.18),0 12px 28px -16px rgba(0,0,0,.6));
---acc:light-dark(#e11d48,#fb7185);--ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);
---bio:#14a05a;--ecom:#0891b2;--math:#1e63e9;--phy:#f08a00;--eng:#e5393b;--life:light-dark(#8a8a93,#6f6f78)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
-button:disabled{opacity:.35;cursor:default}
-:focus-visible{outline:3px solid var(--math);outline-offset:2px}
-.wrap{max-width:640px;margin:0 auto;padding:0 16px 120px}
-/* 固定ヘッダー＋グラスモーフィズム */
-.hd{position:sticky;top:0;z-index:20;margin:0 -16px;padding:10px 16px;display:flex;align-items:center;gap:12px;background:var(--glass);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid var(--bd)}
-.hd h1{flex:1;font-size:17px;line-height:1.25;margin:0;font-weight:800}
-.hd h1 small{display:block;font-size:13px;font-weight:500;color:var(--dim)}
-.ring{width:48px;height:48px;flex:none;position:relative}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:5}.ring .bgc{stroke:var(--bd)}
-.ring .fg{stroke:var(--acc);stroke-linecap:round;transition:stroke-dasharray .6s var(--ease)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:13px}
-/* ベントーグリッド＋統計カード */
-.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 16px}
-.tile{background:var(--el);border:1px solid var(--bd);border-radius:18px;padding:14px 16px;box-shadow:var(--sh)}
-.tile .lb{font-size:13px;color:var(--dim)}
-.tile .v{font-size:24px;font-weight:800;line-height:1.2;white-space:nowrap}
-.tile .v small{font-size:14px;font-weight:500;color:var(--dim);margin-left:2px}
-.big{grid-column:1/-1;position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--k) 40%,transparent)}
-.big::after{content:"";position:absolute;inset:auto -30% -60% auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(var(--k),transparent 70%);opacity:.16;pointer-events:none}
-.big .v{font-size:clamp(24px,7vw,32px);white-space:normal;text-wrap:balance}
-.big .cd{font-size:15px;margin-top:4px;color:var(--dim)}.big .cd b{font-size:22px;color:var(--k)}
-.meter{height:8px;border-radius:99px;background:var(--bd);margin-top:10px;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--k);border-radius:99px;transition:width .6s var(--ease)}
-.over .v{color:var(--acc)}
-/* セグメントコントロール */
-.seg{display:flex;padding:4px;border-radius:14px;background:var(--el);border:1px solid var(--bd);margin-bottom:14px;position:relative}
-.seg button{flex:1;min-height:40px;border-radius:10px;font-size:15px;position:relative;z-index:1;transition:color .2s}
-.seg .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:var(--ink);transition:transform .35s var(--spring)}
-.seg[data-v=left] .pill{transform:translateX(100%)}
-.seg button[aria-pressed=true]{color:var(--bg);font-weight:800}
-/* タイムライン */
-ol{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:4.3em 22px minmax(0,1fr);gap:8px;position:relative}
-.row:not(:last-child) .rail::after{content:"";position:absolute;left:50%;top:26px;bottom:-12px;width:2px;margin-left:-1px;background:var(--bd)}
-.rail{position:relative}
-.dot{position:absolute;left:50%;top:16px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--el);border:3px solid var(--k);z-index:1}
-.s-done .dot{background:var(--k)}
-.s-now .dot{background:var(--k)}
-.s-now .dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;background:var(--k);animation:pulse 1.6s var(--ease) infinite}
-@keyframes pulse{from{transform:scale(1);opacity:.6}to{transform:scale(2.8);opacity:0}}
-.t{text-align:right;padding-top:12px;white-space:nowrap}
-.t b{display:block;font-size:20px;line-height:1;font-weight:800}
-.t span{font-size:13px;color:var(--mut)}
-.s-now .t b{color:var(--k)}
-.card{position:relative;margin-bottom:12px;border-radius:16px;overflow:hidden;touch-action:pan-y}
-.under{position:absolute;inset:0;display:flex;align-items:center;padding-left:18px;background:var(--k);color:#fff;font-weight:800;font-size:15px}
-.face{position:relative;display:flex;align-items:center;gap:10px;background:var(--el);border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh);padding:10px 12px 10px 16px;transition:transform .35s var(--spring),box-shadow .2s}
-.face::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 4px 4px 0;background:var(--k)}
-.dragging .face{transition:none}
-.s-now .face{border:2px solid var(--k)}
-.open{flex:1;text-align:left;min-height:52px;display:block}
-.sj{font-size:13px;font-weight:800;color:var(--k);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.n{display:block;font-size:17px;font-weight:800;line-height:1.35}
-.d{display:block;font-size:13px;color:var(--mut)}.d em{font-style:normal;font-weight:800;color:var(--k)}
-.em{display:block;margin:4px 0 2px;padding:4px 10px;border-radius:8px;background:color-mix(in srgb,var(--k) 14%,transparent);color:var(--k);font-weight:800;font-size:14px;line-height:1.4}
-.rest .t b{font-size:15px;color:var(--mut)}.rest .t span{display:none}.rest .dot{width:10px;height:10px;margin-left:-5px;top:12px;border-width:2px}
-.rest .face{padding:2px 12px 2px 16px}.rest .open{min-height:34px}.rest .sj{display:none}.rest .n{font-size:14px;color:var(--mut);display:inline}.rest .d{display:inline;margin-left:6px}.rest .card{margin-bottom:8px}
-.life .face{background:transparent;box-shadow:none;border-style:dashed}.life .n{font-weight:500}
-.s-done .open{opacity:.5}.s-done .n{text-decoration:line-through}
-/* ステータスバッジ */
-.badge{font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px;border:1px solid var(--bd);color:var(--dim);background:var(--bg)}
-.s-now .badge{background:var(--k);color:#fff;border-color:transparent}
-.s-late .badge{color:var(--acc);border-color:currentColor}
-.s-done .badge{color:var(--k);border-color:currentColor}
-.ck{flex:none;width:44px;height:44px;display:grid;place-items:center}
-.ck i{width:30px;height:30px;border-radius:50%;border:2px solid var(--k);display:grid;place-items:center;transition:transform .3s var(--spring),background .2s}
-.ck[aria-pressed=true] i{background:var(--k)}
-.ck[aria-pressed=true] i::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
-.ck:active i{transform:scale(.82)}
-.pop i{animation:pop .45s var(--spring)}
-@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
-/* スタガーアニメーション */
-.intro .row{animation:rise .5s var(--ease) both;animation-delay:calc(var(--i)*45ms)}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}}
-.moved .face{animation:glow .7s var(--ease)}
-@keyframes glow{from{box-shadow:0 0 0 4px var(--k)}}
-/* 空状態・成功状態 */
-.empty{text-align:center;padding:32px 16px;border:1px dashed var(--bd);border-radius:18px;color:var(--dim)}
-.empty b{display:block;font-size:20px;color:var(--ink);margin-bottom:4px}
-.empty button{margin-top:12px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:800}
-/* 折りたたみセクション */
-details{margin-top:18px;background:var(--el);border:1px solid var(--bd);border-radius:16px;padding:0 16px}
-summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer;list-style:none}
-summary::after{content:"＋";margin-left:auto;transition:transform .3s var(--spring)}
-details[open] summary::after{transform:rotate(45deg)}
-details ul{margin:0 0 14px;padding-left:1.2em;color:var(--dim);font-size:15px}
-.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.foot button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--bd);background:var(--el);font-size:15px}
-/* フローティングアクションボタン */
-.fab{position:fixed;right:16px;bottom:20px;z-index:30;min-height:52px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:800;box-shadow:0 10px 30px -8px rgba(0,0,0,.4);transition:transform .35s var(--spring),opacity .2s}
-.fab[hidden]{display:block;transform:scale(.6);opacity:0;pointer-events:none}
-/* スナックバー・トースト */
-.snack{position:fixed;left:16px;bottom:84px;z-index:40;max-width:min(440px,calc(100% - 32px));display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:0 10px 30px -8px rgba(0,0,0,.4);transform:translateY(calc(100% + 110px));visibility:hidden;transition:transform .4s var(--spring),visibility 0s .4s}
-.snack.on{transform:none;visibility:visible;transition:transform .4s var(--spring)}
-.snack span{flex:1}
-.snack button{min-height:40px;padding:0 12px;border-radius:10px;color:light-dark(#fda4af,#be123c);font-weight:800;white-space:nowrap}
-.toast{position:fixed;left:50%;top:76px;z-index:41;transform:translate(-50%,-30px);opacity:0;padding:10px 18px;border-radius:99px;background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--bd);box-shadow:var(--sh);font-weight:800;white-space:nowrap;transition:.45s var(--spring);pointer-events:none}
-.toast.on{transform:translate(-50%,0);opacity:1}
-/* ボトムシート・ダイアログ */
-.scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
-.scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:640px;margin:0 auto;background:var(--el);border-radius:22px 22px 0 0;padding:10px 18px 24px;box-shadow:0 -10px 40px -10px rgba(0,0,0,.3);transform:translateY(105%);transition:transform .45s var(--ease);max-height:88vh;overflow:auto}
-.sheet.on{transform:none}
-.grab{width:40px;height:5px;border-radius:9px;background:var(--bd);margin:0 auto 12px}
-.sheet h2{margin:0;font-size:22px;line-height:1.2}
-.sheet .when{color:var(--dim);margin:2px 0 14px}
-.sec{border-top:1px solid var(--bd);padding:14px 0}
-.sec .lb{font-size:13px;color:var(--dim);margin-bottom:8px}
-.step{display:flex;align-items:center;gap:10px}
-.step button{width:52px;height:48px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);font-size:16px;font-weight:800}
-.step output{flex:1;text-align:center;font-size:26px;font-weight:800}
-.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.btns button,.wide{min-height:48px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);font-weight:800}
-.wide{width:100%}
-.pri{background:var(--k)!important;color:#fff;border-color:transparent!important}
-.dlg{position:fixed;left:50%;top:50%;z-index:52;width:min(360px,calc(100% - 32px));transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;background:var(--el);border-radius:20px;padding:20px;box-shadow:0 20px 60px -10px rgba(0,0,0,.4);transition:.3s var(--spring)}
-.dlg.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
-.dlg h2{margin:0 0 6px;font-size:19px}.dlg p{margin:0 0 16px;color:var(--dim);font-size:15px}
-@media(max-width:380px){.row{grid-template-columns:3.8em 18px minmax(0,1fr);gap:6px}.t b{font-size:17px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  /* Layout: 青い背景に白いスマホ型カード1枚。上に青い丸パネル（時間）、下に色付きアイコンのチェックリスト。
+     見本の画像に合わせた青一色のデザインなので、ライト固定にする */
+  :root {
+    --blue: #3f74f7;
+    --blue-deep: #2453d6;
+    --blue-soft: #e8efff;
+    --ink: #161c2d;
+    --muted: #7b8397;
+    --row: #f4f5f8;
+    --white: #ffffff;
+    --chem: #22b07d;
+    --math: #3f8cff;
+    --eng: #ff9f2e;
+    --phys: #a54df0;
+    --bath: #22b3d6;
+    --food: #ff5a7a;
+    --display: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
+    --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+    color-scheme: light;
+  }
+  body {
+    background: linear-gradient(160deg, var(--blue) 0%, var(--blue-deep) 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--body);
+    min-height: 100vh;
+    padding-block: 24px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .phone {
+    max-width: 420px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 32px;
+    padding: 12px 12px 20px;
+    box-shadow: 0 20px 50px rgba(10, 30, 110, .35);
+  }
+
+  /* 上の青いパネル */
+  .panel {
+    background: var(--blue);
+    color: var(--white);
+    border-radius: 26px 26px 44px 44px;
+    padding: 22px 22px 26px;
+    box-shadow: 0 14px 30px rgba(63, 116, 247, .35);
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 1.25rem; letter-spacing: .02em; }
+  .pill {
+    border: 2px solid rgba(255,255,255,.85);
+    border-radius: 12px;
+    padding: 3px 12px;
+    font-size: .8rem;
+    font-weight: 700;
+  }
+  .label { text-align: center; font-size: .8rem; opacity: .85; margin: 18px 0 6px; }
+  .fromto { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; }
+  .fromto .cell { display: grid; gap: 2px; }
+  .fromto .cell:last-child { text-align: right; }
+  .fromto small { font-size: .85rem; opacity: .8; }
+  .fromto strong {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(2.4rem, 12vw, 3.2rem); line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .divider { width: 1px; height: 64px; background: rgba(255,255,255,.4); margin: 0 12px; }
+
+  .progress { margin-top: 22px; display: grid; gap: 8px; }
+  .progress-head { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 700; }
+  .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.25); overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 0; background: var(--white); border-radius: inherit; transition: width .35s ease; }
+
+  /* チェックリスト */
+  .list { display: grid; gap: 12px; padding: 22px 6px 0; }
+  .item {
+    display: grid; grid-template-columns: 56px 1fr 30px; align-items: center; gap: 14px;
+    width: 100%; text-align: left;
+    background: var(--row); border: 0; border-radius: 18px;
+    padding: 10px 14px 10px 10px;
+    font: inherit; color: inherit; cursor: pointer;
+    transition: transform .15s ease, opacity .2s ease;
+  }
+  .item:active { transform: scale(.98); }
+  .item:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .icon {
+    width: 56px; height: 56px; border-radius: 16px;
+    display: grid; place-items: center; color: var(--white);
+    box-shadow: 0 8px 16px -6px currentColor;
+  }
+  .icon svg { width: 28px; height: 28px; stroke: var(--white); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .chem .icon { background: var(--chem); color: var(--chem); }
+  .math .icon { background: var(--math); color: var(--math); }
+  .eng  .icon { background: var(--eng);  color: var(--eng); }
+  .phys .icon { background: var(--phys); color: var(--phys); }
+  .bath .icon { background: var(--bath); color: var(--bath); }
+  .food .icon { background: var(--food); color: var(--food); }
+  .text { min-width: 0; display: grid; gap: 2px; }
+  .time { font-family: var(--display); font-weight: 800; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .what { font-size: .82rem; color: var(--muted); line-height: 1.45; }
+  .what b { color: var(--ink); font-weight: 700; margin-right: 4px; }
+  .check {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 2px solid #c5cbe0; display: grid; place-items: center;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .check svg { width: 14px; height: 14px; stroke: var(--white); stroke-width: 3; fill: none; opacity: 0; }
+  .item[aria-pressed="true"] .check { background: var(--blue); border-color: var(--blue); }
+  .item[aria-pressed="true"] .check svg { opacity: 1; }
+  .item[aria-pressed="true"] .time,
+  .item[aria-pressed="true"] .what { text-decoration: line-through; color: var(--muted); }
+  .item[aria-pressed="true"] { opacity: .6; }
+
+  .tips {
+    margin: 18px 6px 0; padding: 14px 16px; border-radius: 16px;
+    background: var(--blue-soft); font-size: .82rem; line-height: 1.6; color: var(--ink);
+  }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 16px 6px 0; }
+  .foot p { margin: 0; font-size: .75rem; color: var(--muted); }
+  .reset {
+    background: var(--ink); color: var(--white); border: 0; border-radius: 14px;
+    padding: 12px 18px; font: inherit; font-weight: 700; font-size: .85rem; cursor: pointer; white-space: nowrap;
+  }
+  .reset:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .done-msg { text-align: center; font-family: var(--display); font-weight: 800; color: var(--blue); margin: 16px 0 0; }
+  /* 今ここ */
+  .now-row { display: flex; justify-content: center; margin-top: 16px; }
+  .now-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--white); color: var(--blue-deep);
+    border-radius: 999px; padding: 6px 14px;
+    font-weight: 700; font-size: .85rem; font-variant-numeric: tabular-nums;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff4d6d; animation: blink 1.4s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  .item { position: relative; overflow: hidden; }
+  .item.is-now {
+    background: var(--white);
+    box-shadow: 0 0 0 3px var(--blue), 0 12px 24px -10px rgba(63, 116, 247, .6);
+    opacity: 1;
+  }
+  .item.is-past:not([aria-pressed="true"]) .time { color: #e0485f; }
+  .now-badge {
+    display: none; position: absolute; top: 8px; right: 12px;
+    background: var(--blue); color: var(--white);
+    font-size: .68rem; font-weight: 700; border-radius: 8px; padding: 2px 8px;
+  }
+  .item.is-now .now-badge { display: block; }
+  .item.is-now .check { margin-top: 18px; }
+  .elapsed { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--blue); }
+  .item:not(.is-now) .elapsed { display: none; }
+  .legend { margin: 10px 6px 0; font-size: .75rem; color: var(--muted); }
+  .legend span { color: #e0485f; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .dot { animation: none; } }
 </style>
-</head>
-<body>
-<div class="wrap">
-  <header class="hd">
-    <h1>12/6 勉強タイムテーブル<small id="hsub"></small></h1>
-    <div class="ring" aria-hidden="true"><svg viewBox="0 0 48 48"><circle class="bgc" cx="24" cy="24" r="20"/><circle class="fg" id="ringfg" cx="24" cy="24" r="20" pathLength="100" stroke-dasharray="0 100"/></svg><b id="ringtx"></b></div>
-  </header>
-  <section class="bento" id="bento" aria-live="polite"></section>
-  <div class="seg" id="seg" data-v="all"><span class="pill"></span>
-    <button type="button" data-v="all" aria-pressed="true">すべて</button>
-    <button type="button" data-v="left" aria-pressed="false">残りだけ</button>
-  </div>
-  <ol id="list" class="intro"></ol>
-  <details>
-    <summary>使い方</summary>
-    <ul>
-      <li>カードを押すと、下から操作パネルが出ます。「今から始める」「長さ（−10分／＋10分）」「順番（↑／↓）」を変えられます。</li>
-      <li>カードを右へスワイプするか、右の丸を押すと「終わった」になります。</li>
-      <li>操作のあとに下に出る「元に戻す」で、すぐ取り消せます。</li>
-      <li>右下の「今の科目へ」で、今の行まで移動します。</li>
-      <li>変えた内容とチェックは、この端末の中にだけ残ります。</li>
-    </ul>
-  </details>
+
+<main class="phone">
+  <section class="panel">
+    <div class="top">
+      <span class="brand">study todo</span>
+      <span class="pill">今日</span>
+    </div>
+    <p class="label">勉強時間</p>
+    <div class="fromto">
+      <div class="cell"><small>from</small><strong>16:00</strong></div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="cell"><small>to</small><strong>24:00</strong></div>
+    </div>
+    <div class="now-row"><span class="now-chip"><span class="dot" aria-hidden="true"></span><span id="nowText">いま --:--</span></span></div>
+    <div class="progress">
+      <div class="progress-head"><span>できたこと</span><span id="count">0 / 8</span></div>
+      <div class="bar" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="bar"><span id="barFill"></span></div>
+    </div>
+  </section>
+
+  <section class="list" id="list">
+    <button class="item chem" id="t1" data-start="960" data-end="1080" aria-pressed="false">
+      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
+      <span class="text"><span class="time">16:00-18:00</span><span class="what"><b>化学</b>ワークを何周もして暗記（基本問題中心）</span></span>
+      <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+
+    <button class="item math" id="t2" data-start="1080" data-end="1140" aria-pressed="false">
+      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"/></svg></span>
+      <span class="text"><span class="time">18:00-19:00</span><span class="what"><b>数A（前半）</b>1周する</span></span>
+      <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+
+    <button class="item food" id="t7" data-start="1140" data-end="1170" aria-pressed="false">
+      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 13h18a9 9 0 0 1-18 0z"/><path d="M8 9c0-2 2-2 2-4M12 9c0-2 2-2 2-4M16 9c0-2 2-2 2-4"/></svg></span>
+      <span class="text"><span class="time">19:00-19:30</span><span class="what"><b>夕飯</b>しっかり食べる</span></span>
+      <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+
+    <button class="item math" id="t8" data-start="1170" data-end="1200" aria-pressed="false">
+      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"/></svg></span>
+      <span class="text"><span class="time">19:30-20:00</span><span class="what"><b>数A（後半）</b>1周の続き</span></span>
+      <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+
+    <button class="item bath" id="t3" data-start="1200" data-end="1260" aria-pressed="false">
+      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg></span>
+      <span class="text"><span class="time">20:00-21:00</span><span class="what"><b>お風呂</b>ひと休み</span></span>
+      <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+
+    <button class="item eng" id="t4" data-start="1260" data-end="1320" aria-pressed="false">
+      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/><path d="M9 8h6"/></svg></span>
+      <span class="text"><span class="time">21:00-22:00</span><span class="what"><b>論表</b>L8</span></span>
+      <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+
+    <button class="item phys" id="t5" data-start="1320" data-end="1380" aria-pressed="false">
+      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg></span>
+      <span class="text"><span class="time">22:00-23:00</span><span class="what"><b>物理</b>プリントを暗記</span></span>
+      <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+
+    <button class="item chem" id="t6" data-start="1380" data-end="1440" aria-pressed="false">
+      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
+      <span class="text"><span class="time">23:00-24:00</span><span class="what"><b>化学（追加）</b>ワークもう1周（覚えられなかった問題中心）</span></span>
+      <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+  </section>
+
+  <p class="done-msg" id="doneMsg" hidden>全部おわり！おつかれさま 🎉</p>
+
+  <p class="legend"><span>赤い時間</span>＝時間が過ぎたのにチェックがついていないもの</p>
+
+  <div class="tips">1時間ごとに5分休憩。暗記は寝る前にやると残りやすい。</div>
+
   <div class="foot">
-    <button type="button" id="resetAsk">最初の予定に戻す</button>
-    <button type="button" id="clear">チェックを全部外す</button>
+    <p>タップでチェック。チェックは見ている人のスマホにだけ残ります。</p>
+    <button class="reset" id="reset">リセット</button>
   </div>
-</div>
-<button type="button" class="fab" id="fab" hidden>今の科目へ</button>
-<div class="snack" id="snack" role="status"><span id="snackTx"></span><button type="button" id="undo">元に戻す</button></div>
-<div class="toast" id="toast" role="status"></div>
-<div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"></div>
-<div class="dlg" id="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgT">
-  <h2 id="dlgT">最初の予定に戻しますか？</h2>
-  <p>順番と時間を、9:00 開始・23:00 就寝の最初の形に戻します。チェックはそのまま残ります。</p>
-  <div class="btns"><button type="button" id="dlgNo">やめる</button><button type="button" id="dlgYes" class="pri" style="--k:var(--acc)">戻す</button></div>
-</div>
+</main>
+
 <script>
-{
-const START=9*60,GOAL=23*60;
-const R={m:5,k:"life",s:"休憩",n:"休憩",life:1,rest:1};
-const base=[
- {m:90,k:"math",s:"数Ⅰ",n:"ワーク 前半"},
- {...R},
- {m:90,k:"math",s:"数Ⅰ",n:"ワーク 後半",x:"ここで1周"},
- {m:55,k:"life",n:"昼食",life:1},
- {m:90,k:"phy",s:"物理",n:"プリント"},
- {...R},
- {m:60,k:"eng",s:"論表",n:"L5"},
- {...R},
- {m:60,k:"eng",s:"論表",n:"L6"},
- {...R},
- {m:60,k:"ecom",s:"英コミュ",n:"英コミュ"},
- {m:60,k:"life",n:"夕食",life:1},
- {m:120,k:"bio",s:"生物",n:"ワーク1周",em:"90分でどんどん解いて終わらせる！"},
- {...R},
- {m:70,k:"life",s:"予備",n:"遅れた分の取り戻し・見直し",life:1},
- {m:40,k:"life",n:"お風呂",life:1},
- {m:20,k:"life",n:"寝る準備",life:1,x:"23:00 就寝"}
-];
-const N=base.length,KEY="tt-2026-12-06",study=base.map((r,i)=>i).filter(i=>!base[i].life);
-/* dur・done は科目ごと、at（今から始めるで決めた開始時刻）は何番目の枠かごとに持つ */
-const fresh=()=>({order:base.map((r,i)=>i),dur:base.map(r=>r.m),at:{},done:{}});
-let st=fresh(),hist=[],filter="all",sheetId=null,moved=-1;
-try{const v=JSON.parse(localStorage.getItem(KEY)||"null");
- if(v&&Array.isArray(v.dur)&&v.dur.length===N){st={...fresh(),...v};if(!Array.isArray(st.order)||st.order.length!==N)st.order=fresh().order}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const hm=v=>{v=((v%1440)+1440)%1440;return Math.floor(v/60)+":"+String(v%60).padStart(2,"0")};
-const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
-const $=id=>document.getElementById(id);
-const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
-const label=id=>(base[id].s?base[id].s+" ":"")+base[id].n;
-function plan(){let t=START;return st.order.map((id,p)=>{if(st.at[p]!=null)t=st.at[p];const f=t;t+=st.dur[id];return{id,p,f,to:t}})}
-function stateOf(x,now){
- const live=now>=x.f&&now<x.to;
- if(base[x.id].life)return live?"now":"life";
- if(st.done[x.id])return"done";if(live)return"now";if(now>=x.to)return"late";return"todo";
-}
-const BADGE={done:"終わった",now:"今ここ",late:"時間を過ぎた",todo:"これから",life:"生活"};
-function render(){
- const pl=plan(),now=nowMin(),end=pl[N-1].to,over=end-GOAL;
- const doneN=study.filter(i=>st.done[i]).length;
- /* ヘッダー */
- $("hsub").textContent=`就寝の予定 ${hm(end)}${over>0?`（${over}分おそい）`:""}`;
- $("ringfg").setAttribute("stroke-dasharray",`${doneN/study.length*100} 100`);$("ringfg").style.opacity=doneN?1:0;$("ringtx").textContent=`${doneN}/${study.length}`;
- /* ベントー */
- const cur=pl.find(x=>now>=x.f&&now<x.to),next=pl.find(x=>x.f>now&&(base[x.id].life||!st.done[x.id]));
- const left=pl.filter(x=>!base[x.id].life&&!st.done[x.id]).reduce((a,x)=>a+st.dur[x.id],0);
- let big;
- if(doneN===study.length)big=`<div class="tile big" style="--k:var(--bio)"><div class="lb">今日の勉強</div><div class="v">全部終わりました。おつかれさま！</div></div>`;
- else if(cur){const r=base[cur.id],rest=cur.to-now,pct=(now-cur.f)/(cur.to-cur.f)*100;
-  big=`<div class="tile big" style="--k:var(--${r.k})"><div class="lb">今やること・${hm(cur.f)}〜${hm(cur.to)}</div><div class="v">${label(cur.id)}</div><div class="cd">あと <b>${rest}</b> 分${next?`　次は ${label(next.id)}`:""}</div><div class="meter"><i style="width:${pct}%"></i></div></div>`}
- else if(next){const r=base[next.id];
-  big=`<div class="tile big" style="--k:var(--${r.k})"><div class="lb">次にやること</div><div class="v">${label(next.id)}</div><div class="cd"><b>${hm(next.f)}</b> から${next.f>now?`（あと ${next.f-now}分）`:""}</div></div>`}
- else big=`<div class="tile big" style="--k:var(--acc)"><div class="lb">予定の時間</div><div class="v">予定の時間が終わりました</div><div class="cd">残っている科目は「残りだけ」で見られます</div></div>`;
- $("bento").innerHTML=big+
-  `<div class="tile${over>0?" over":""}"><div class="lb">就寝の予定</div><div class="v">${hm(end)}</div><div class="lb">${over>0?`23:00 より ${over}分 おそい`:over<0?`23:00 より ${-over}分 早い`:"予定どおり"}</div></div>`+
-  `<div class="tile"><div class="lb">残りの勉強</div><div class="v">${Math.floor(left/60)}<small>時間</small>${left%60}<small>分</small></div><div class="lb">${study.length-doneN}科目</div></div>`;
- /* タイムライン */
- const rows=pl.filter(x=>filter==="all"||(!base[x.id].life&&!st.done[x.id]));
- $("list").innerHTML=rows.length?rows.map((x,i)=>{
-  const r=base[x.id],s=stateOf(x,now),diff=st.dur[x.id]-r.m;
-  return `<li class="row s-${s}${r.life?" life":""}${r.rest?" rest":""}${x.id===moved?" moved":""}" style="--k:var(--${r.k});--i:${i}" id="row${x.id}">
- <div class="t"><b>${hm(x.f)}</b><span>〜${hm(x.to)}</span></div><div class="rail"><i class="dot"></i></div>
- <div class="card" data-id="${x.id}">${r.life?"":`<div class="under">${st.done[x.id]?"まだにする":"終わった！"}</div>`}
-  <div class="face"><button type="button" class="open" data-open="${x.id}" aria-label="${label(x.id)} の操作を開く">
-   <span class="sj">${r.s||"生活"}<span class="badge">${BADGE[s]}</span></span>
-   <span class="n">${r.n}</span>
-   ${r.em?`<span class="em">${r.em}</span>`:""}<span class="d">${r.x?r.x+"・":""}${st.dur[x.id]}分${diff?`<em>（予定より${diff>0?"＋":"−"}${Math.abs(diff)}分）</em>`:""}</span></button>
-  ${r.life?"":`<button type="button" class="ck" data-ck="${x.id}" aria-pressed="${!!st.done[x.id]}" aria-label="${label(x.id)} を終えた"><i></i></button>`}</div></div></li>`}).join("")
-  :`<li class="empty"><b>残りはありません</b>今日の勉強は全部終わりました。<br><button type="button" id="showAll">すべてを見る</button></li>`;
- $("fab").hidden=!cur;
- if(sheetId!=null)renderSheet(pl);
-}
-/* スナックバー（元に戻す）・トースト */
-let snT=0,toT=0;
-function snack(msg){$("snackTx").textContent=msg;$("snack").classList.add("on");clearTimeout(snT);snT=setTimeout(()=>$("snack").classList.remove("on"),5000)}
-function toast(msg){$("toast").textContent=msg;$("toast").classList.add("on");clearTimeout(toT);toT=setTimeout(()=>$("toast").classList.remove("on"),2600)}
-function act(fn,msg){hist.push(JSON.stringify(st));if(hist.length>30)hist.shift();moved=-1;fn();save();render();if(msg)snack(msg);buzz()}
-function toggleDone(id){
- const was=!!st.done[id];
- act(()=>{if(was)delete st.done[id];else st.done[id]=1},was?`「${label(id)}」をまだにしました`:`「${label(id)}」終わった！`);
- const ck=document.querySelector(`[data-ck="${id}"]`);if(ck&&!was)ck.classList.add("pop");
- if(!was&&study.every(i=>st.done[i]))toast("全部終わりました！おつかれさま");
-}
-/* ボトムシート */
-function renderSheet(pl){
- const x=(pl||plan()).find(y=>y.id===sheetId),r=base[x.id],sh=$("sheet");
- sh.style.setProperty("--k",`var(--${r.k})`);
- sh.innerHTML=`<div class="grab"></div><div class="sj" style="color:var(--k)">${r.s||"生活"}</div><h2 id="shTitle">${r.n}</h2>${r.em?`<p class="em" style="margin-top:6px">${r.em}</p>`:""}
- <p class="when">${hm(x.f)}〜${hm(x.to)}・${x.p+1}番目</p>
- <div class="sec"><button type="button" class="wide pri" data-a="go">今から始める（${hm(Math.floor(nowMin()/5)*5)}）</button></div>
- <div class="sec"><div class="lb">長さ</div><div class="step"><button type="button" data-a="minus" ${st.dur[x.id]<=10?"disabled":""} aria-label="10分短く">−10</button><output>${st.dur[x.id]}分</output><button type="button" data-a="plus" aria-label="10分長く">＋10</button></div></div>
- <div class="sec"><div class="lb">順番</div><div class="btns"><button type="button" data-a="up" ${x.p===0?"disabled":""}>↑ 1つ上へ</button><button type="button" data-a="down" ${x.p===N-1?"disabled":""}>↓ 1つ下へ</button></div></div>
- <div class="sec">${r.life?"":`<button type="button" class="wide" data-a="done" style="margin-bottom:8px">${st.done[x.id]?"まだにする":"終わった！"}</button>`}<button type="button" class="wide" data-a="close">閉じる</button></div>`;
-}
-let lastFocus=null;
-function openSheet(id){lastFocus=document.activeElement;sheetId=id;renderSheet();$("scrim").classList.add("on");$("sheet").classList.add("on");setTimeout(()=>$("sheet").querySelector("button:not(:disabled)")?.focus(),50)}
-function closeAll(){sheetId=null;["scrim","sheet","dlg"].forEach(i=>$(i).classList.remove("on"));lastFocus?.focus?.()}
-$("sheet").addEventListener("click",ev=>{
- const b=ev.target.closest("button[data-a]");if(!b||sheetId==null)return;
- const a=b.dataset.a,id=sheetId,p=st.order.indexOf(id);
- if(a==="close")return closeAll();
- if(a==="done")return toggleDone(id);
- if(a==="go"){const n=Math.floor(nowMin()/5)*5;
-  return act(()=>{st.at=Object.fromEntries(Object.entries(st.at).filter(([q])=>+q<p));st.at[p]=n},`「${label(id)}」を ${hm(n)} からにしました`)}
- if(a==="plus"||a==="minus")return act(()=>{st.dur[id]=Math.max(10,st.dur[id]+(a==="plus"?10:-10))},`「${label(id)}」を ${Math.max(10,st.dur[id]+(a==="plus"?10:-10))}分 にしました`);
- const q=a==="up"?p-1:p+1;if(q<0||q>=N)return;
- act(()=>{[st.order[p],st.order[q]]=[st.order[q],st.order[p]]},`「${label(id)}」を1つ${a==="up"?"上":"下"}にしました`);
- moved=id;render();$("sheet").querySelector(`[data-a="${a}"]:not(:disabled)`)?.focus();
-});
-/* 一覧：タップで開く・丸で完了・右スワイプで完了 */
-const list=$("list");
-let drag=null;
-list.addEventListener("click",ev=>{
- if(drag&&drag.moved)return;
- if(ev.target.closest("#showAll")){setFilter("all");return}
- const ck=ev.target.closest("[data-ck]");if(ck)return toggleDone(+ck.dataset.ck);
- const o=ev.target.closest("[data-open]");if(o)openSheet(+o.dataset.open);
-});
-list.addEventListener("pointerdown",ev=>{
- const c=ev.target.closest(".card");if(!c||base[+c.dataset.id].life||ev.button>0)return;
- drag={c,id:+c.dataset.id,x:ev.clientX,y:ev.clientY,dx:0,moved:false,lock:null};
-});
-addEventListener("pointermove",ev=>{
- if(!drag)return;const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
- if(drag.lock==null&&Math.hypot(dx,dy)>8)drag.lock=Math.abs(dx)>Math.abs(dy)?"x":"y";
- if(drag.lock!=="x")return;
- drag.moved=true;drag.dx=Math.max(0,Math.min(dx,160));drag.c.classList.add("dragging");
- drag.c.querySelector(".face").style.transform=`translateX(${drag.dx}px)`;
-});
-const endDrag=()=>{
- if(!drag)return;const d=drag;
- d.c.classList.remove("dragging");const f=d.c.querySelector(".face");if(f)f.style.transform="";
- if(d.moved&&d.dx>80)toggleDone(d.id);
- setTimeout(()=>{drag=null},0);
-};
-addEventListener("pointerup",endDrag);addEventListener("pointercancel",endDrag);
-/* セグメント */
-function setFilter(v){filter=v;$("seg").dataset.v=v;$("seg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));render()}
-$("seg").addEventListener("click",ev=>{const b=ev.target.closest("button[data-v]");if(b)setFilter(b.dataset.v)});
-/* FAB：今の行へ移動 */
-$("fab").addEventListener("click",()=>{
- const cur=plan().find(x=>nowMin()>=x.f&&nowMin()<x.to);if(!cur)return;
- if(filter==="left"&&(base[cur.id].life||st.done[cur.id]))setFilter("all");
- const el=$("row"+cur.id);if(!el)return;
- window.scrollTo({top:el.getBoundingClientRect().top+scrollY-90,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
- moved=cur.id;render();
-});
-/* 元に戻す・最初の予定に戻す・チェックを外す */
-$("undo").addEventListener("click",()=>{if(!hist.length)return;st=JSON.parse(hist.pop());moved=-1;save();render();snack("元に戻しました");buzz()});
-$("resetAsk").addEventListener("click",()=>{lastFocus=$("resetAsk");$("scrim").classList.add("on");$("dlg").classList.add("on");$("dlgNo").focus()});
-$("dlgNo").addEventListener("click",closeAll);
-$("dlgYes").addEventListener("click",()=>{closeAll();act(()=>{const d=st.done;st=fresh();st.done=d},"最初の予定に戻しました")});
-$("clear").addEventListener("click",()=>act(()=>{st.done={}},"チェックを全部外しました"));
-$("scrim").addEventListener("click",closeAll);
-addEventListener("keydown",ev=>{if(ev.key==="Escape")closeAll()});
-render();
-setTimeout(()=>list.classList.remove("intro"),1200);
-setInterval(()=>{moved=-1;render()},30000);
-}
+  (function () {
+    var KEY = 'study-timetable-checks-v1';
+    var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+    var count = document.getElementById('count');
+    var bar = document.getElementById('bar');
+    var fill = document.getElementById('barFill');
+    var doneMsg = document.getElementById('doneMsg');
+
+    function load() {
+      try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function save(state) {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function render() {
+      var done = items.filter(function (el) { return el.getAttribute('aria-pressed') === 'true'; }).length;
+      count.textContent = done + ' / ' + items.length;
+      bar.setAttribute('aria-valuenow', String(done));
+      fill.style.width = (done / items.length * 100) + '%';
+      doneMsg.hidden = done !== items.length;
+    }
+
+    var state = load();
+    items.forEach(function (el) {
+      if (state[el.id]) el.setAttribute('aria-pressed', 'true');
+      el.addEventListener('click', function () {
+        var on = el.getAttribute('aria-pressed') !== 'true';
+        el.setAttribute('aria-pressed', String(on));
+        state[el.id] = on;
+        save(state);
+        render();
+      });
+    });
+    document.getElementById('reset').addEventListener('click', function () {
+      items.forEach(function (el) { el.setAttribute('aria-pressed', 'false'); });
+      state = {};
+      save(state);
+      render();
+    });
+    render();
+
+    // 今ここ：端末の時計で、いまの時間帯の行を目立たせる
+    var nowText = document.getElementById('nowText');
+    var lastNowId = null;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function tick() {
+      var d = new Date();
+      var mins = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+      var hm = pad(d.getHours()) + ':' + pad(d.getMinutes());
+      var current = null;
+      items.forEach(function (el) {
+        var start = Number(el.dataset.start), end = Number(el.dataset.end);
+        var isNow = mins >= start && mins < end;
+        el.classList.toggle('is-now', isNow);
+        el.classList.toggle('is-past', mins >= end);
+        var bar = el.querySelector('.elapsed');
+        if (isNow) {
+          current = el;
+          bar.style.width = ((mins - start) / (end - start) * 100) + '%';
+        }
+      });
+      if (current) {
+        var name = current.querySelector('.what b').textContent;
+        var left = Math.ceil(Number(current.dataset.end) - mins);
+        nowText.textContent = 'いま ' + hm + '・' + name + '（あと' + left + '分）';
+        if (current.id !== lastNowId) {
+          lastNowId = current.id;
+          try { current.scrollIntoView({block: 'center', behavior: 'smooth'}); } catch (e) {}
+        }
+      } else if (mins < Number(items[0].dataset.start)) {
+        nowText.textContent = 'いま ' + hm + '・16:00 からスタート';
+      } else {
+        nowText.textContent = 'いま ' + hm + '・今日はおしまい';
+      }
+    }
+    tick();
+    setInterval(tick, 30000);
+  })();
 </script>
-</body>
+
 </html>
