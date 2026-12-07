@@ -81,7 +81,29 @@
   .bar span { display: block; height: 100%; width: 0; background: var(--white); border-radius: inherit; transition: width .35s ease; }
 
   /* チェックリスト */
-  .list { display: grid; gap: 12px; padding: 22px 6px 0; }
+  .list { display: grid; gap: 12px; padding: 22px 6px 0 34px; position: relative; }
+  /* 左のタイムラインの線。tl-fill は今の位置まで青く伸びる（高さは JS で決める） */
+  .tl-line, .tl-fill {
+    position: absolute; left: 16px; width: 3px; border-radius: 3px; top: 0; height: 0;
+  }
+  .tl-line { background: #dfe5f3; }
+  .tl-fill { background: var(--blue); transition: height .4s ease; }
+  .tl-dot {
+    position: absolute; left: -26px; top: 50%; transform: translateY(-50%);
+    width: 15px; height: 15px; border-radius: 50%;
+    background: var(--white); border: 3px solid #c5cbe0; box-sizing: border-box; z-index: 1;
+  }
+  .item.is-past .tl-dot { background: var(--blue); border-color: var(--blue); }
+  .item.is-now .tl-dot {
+    background: var(--blue); border-color: var(--white);
+    box-shadow: 0 0 0 2px var(--blue);
+    animation: pulse 1.6s ease-out infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 2px var(--blue), 0 0 0 2px rgba(63,116,247,.6); }
+    70%  { box-shadow: 0 0 0 2px var(--blue), 0 0 0 14px rgba(63,116,247,0); }
+    100% { box-shadow: 0 0 0 2px var(--blue), 0 0 0 14px rgba(63,116,247,0); }
+  }
   .item {
     display: grid; grid-template-columns: 56px 1fr 30px; align-items: center; gap: 14px;
     width: 100%; text-align: left;
@@ -142,7 +164,7 @@
   }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff4d6d; animation: blink 1.4s ease-in-out infinite; }
   @keyframes blink { 50% { opacity: .25; } }
-  .item { position: relative; overflow: hidden; }
+  .item { position: relative; }
   .item.is-now {
     background: var(--white);
     box-shadow: 0 0 0 3px var(--blue), 0 12px 24px -10px rgba(63, 116, 247, .6);
@@ -156,11 +178,11 @@
   }
   .item.is-now .now-badge { display: block; }
   .item.is-now .check { margin-top: 18px; }
-  .elapsed { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--blue); }
+  .elapsed { position: absolute; left: 14px; bottom: 5px; height: 4px; width: 0; border-radius: 4px; background: var(--blue); }
   .item:not(.is-now) .elapsed { display: none; }
   .legend { margin: 10px 6px 0; font-size: .75rem; color: var(--muted); }
   .legend span { color: #e0485f; font-weight: 700; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .dot { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .dot, .item.is-now .tl-dot { animation: none; } }
 </style>
 
 <main class="phone">
@@ -183,57 +205,59 @@
   </section>
 
   <section class="list" id="list">
+    <span class="tl-line" id="tlLine" aria-hidden="true"></span>
+    <span class="tl-fill" id="tlFill" aria-hidden="true"></span>
     <button class="item chem" id="t1" data-start="960" data-end="1080" aria-pressed="false">
-      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
       <span class="text"><span class="time">16:00-18:00</span><span class="what"><b>化学</b>ワークを何周もして暗記（基本問題中心）</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
     <button class="item math" id="t2" data-start="1080" data-end="1140" aria-pressed="false">
-      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"/></svg></span>
       <span class="text"><span class="time">18:00-19:00</span><span class="what"><b>数A（前半）</b>1周する</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
     <button class="item food" id="t7" data-start="1140" data-end="1170" aria-pressed="false">
-      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 13h18a9 9 0 0 1-18 0z"/><path d="M8 9c0-2 2-2 2-4M12 9c0-2 2-2 2-4M16 9c0-2 2-2 2-4"/></svg></span>
       <span class="text"><span class="time">19:00-19:30</span><span class="what"><b>夕飯</b>しっかり食べる</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
     <button class="item math" id="t8" data-start="1170" data-end="1200" aria-pressed="false">
-      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"/></svg></span>
       <span class="text"><span class="time">19:30-20:00</span><span class="what"><b>数A（後半）</b>1周の続き</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
     <button class="item bath" id="t3" data-start="1200" data-end="1260" aria-pressed="false">
-      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg></span>
       <span class="text"><span class="time">20:00-21:00</span><span class="what"><b>お風呂</b>ひと休み</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
     <button class="item eng" id="t4" data-start="1260" data-end="1320" aria-pressed="false">
-      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/><path d="M9 8h6"/></svg></span>
       <span class="text"><span class="time">21:00-22:00</span><span class="what"><b>論表</b>L8</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
     <button class="item phys" id="t5" data-start="1320" data-end="1380" aria-pressed="false">
-      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg></span>
       <span class="text"><span class="time">22:00-23:00</span><span class="what"><b>物理</b>プリントを暗記</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
     <button class="item chem" id="t6" data-start="1380" data-end="1440" aria-pressed="false">
-      <span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
       <span class="text"><span class="time">23:00-24:00</span><span class="what"><b>化学（追加）</b>ワークもう1周（覚えられなかった問題中心）</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
@@ -311,7 +335,7 @@
         var bar = el.querySelector('.elapsed');
         if (isNow) {
           current = el;
-          bar.style.width = ((mins - start) / (end - start) * 100) + '%';
+          bar.style.width = 'calc((100% - 28px) * ' + ((mins - start) / (end - start)) + ')';
         }
       });
       if (current) {
@@ -328,8 +352,31 @@
         nowText.textContent = 'いま ' + hm + '・今日はおしまい';
       }
     }
-    tick();
-    setInterval(tick, 30000);
+    // タイムラインの線：最初のドットから最後のドットまで。青い線は、いま（過ぎた所）のドットまで伸ばす
+    var list = document.getElementById('list');
+    var tlLine = document.getElementById('tlLine');
+    var tlFill = document.getElementById('tlFill');
+    function dotY(el) {
+      var d = el.querySelector('.tl-dot').getBoundingClientRect();
+      return d.top + d.height / 2 - list.getBoundingClientRect().top;
+    }
+    function drawLine() {
+      var top = dotY(items[0]);
+      var bottom = dotY(items[items.length - 1]);
+      tlLine.style.top = tlFill.style.top = top + 'px';
+      tlLine.style.height = (bottom - top) + 'px';
+      var target = null;
+      items.forEach(function (el) {
+        if (el.classList.contains('is-now') || el.classList.contains('is-past')) target = el;
+      });
+      tlFill.style.height = target ? (dotY(target) - top) + 'px' : '0px';
+    }
+
+    function update() { tick(); drawLine(); }
+    update();
+    setInterval(update, 30000);
+    window.addEventListener('resize', drawLine);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLine);
   })();
 </script>
 
