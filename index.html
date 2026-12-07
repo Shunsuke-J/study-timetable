@@ -65,15 +65,15 @@
   }
   .label { text-align: center; font-size: .8rem; opacity: .85; margin: 18px 0 6px; }
   .fromto { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; }
-  .fromto .cell { display: grid; gap: 2px; }
+  .fromto .cell { display: grid; gap: 2px; min-width: 0; }
   .fromto .cell:last-child { text-align: right; }
   .fromto small { font-size: .85rem; opacity: .8; }
   .fromto strong {
     font-family: var(--display); font-weight: 700;
-    font-size: clamp(2.4rem, 12vw, 3.2rem); line-height: 1;
+    font-size: clamp(1.8rem, 9vw, 3rem); line-height: 1; white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
-  .divider { width: 1px; height: 64px; background: rgba(255,255,255,.4); margin: 0 12px; }
+  .divider { width: 1px; height: 56px; background: rgba(255,255,255,.4); margin: 0 8px; }
 
   .progress { margin-top: 22px; display: grid; gap: 8px; }
   .progress-head { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 700; }
