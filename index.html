@@ -23,6 +23,8 @@
     --phys: #a54df0;
     --bath: #22b3d6;
     --food: #ff5a7a;
+    --tl: #ff4d6d;
+    --tl-soft: #ffd3dc;
     --display: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
     --body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
     color-scheme: light;
@@ -86,23 +88,23 @@
   .tl-line, .tl-fill {
     position: absolute; left: 16px; width: 3px; border-radius: 3px; top: 0; height: 0;
   }
-  .tl-line { background: #dfe5f3; }
-  .tl-fill { background: var(--blue); transition: height .4s ease; }
+  .tl-line { background: var(--tl-soft); }
+  .tl-fill { background: var(--tl); transition: height .4s ease; }
   .tl-dot {
     position: absolute; left: -26px; top: 50%; transform: translateY(-50%);
     width: 15px; height: 15px; border-radius: 50%;
-    background: var(--white); border: 3px solid #c5cbe0; box-sizing: border-box; z-index: 1;
+    background: var(--white); border: 3px solid var(--tl-soft); box-sizing: border-box; z-index: 1;
   }
-  .item.is-past .tl-dot { background: var(--blue); border-color: var(--blue); }
+  .item.is-past .tl-dot { background: var(--tl); border-color: var(--tl); }
   .item.is-now .tl-dot {
-    background: var(--blue); border-color: var(--white);
-    box-shadow: 0 0 0 2px var(--blue);
+    background: var(--tl); border-color: var(--white);
+    box-shadow: 0 0 0 2px var(--tl);
     animation: pulse 1.6s ease-out infinite;
   }
   @keyframes pulse {
-    0%   { box-shadow: 0 0 0 2px var(--blue), 0 0 0 2px rgba(63,116,247,.6); }
-    70%  { box-shadow: 0 0 0 2px var(--blue), 0 0 0 14px rgba(63,116,247,0); }
-    100% { box-shadow: 0 0 0 2px var(--blue), 0 0 0 14px rgba(63,116,247,0); }
+    0%   { box-shadow: 0 0 0 2px var(--tl), 0 0 0 2px rgba(255,77,109,.6); }
+    70%  { box-shadow: 0 0 0 2px var(--tl), 0 0 0 14px rgba(255,77,109,0); }
+    100% { box-shadow: 0 0 0 2px var(--tl), 0 0 0 14px rgba(255,77,109,0); }
   }
   .item {
     display: grid; grid-template-columns: 56px 1fr 30px; align-items: center; gap: 14px;
@@ -361,6 +363,10 @@
       return d.top + d.height / 2 - list.getBoundingClientRect().top;
     }
     function drawLine() {
+      // 線の横位置もドットの中心から決める（CSS の数字合わせだとずれるため）
+      var d0 = items[0].querySelector('.tl-dot').getBoundingClientRect();
+      var cx = d0.left + d0.width / 2 - list.getBoundingClientRect().left;
+      tlLine.style.left = tlFill.style.left = (cx - tlLine.offsetWidth / 2) + 'px';
       var top = dotY(items[0]);
       var bottom = dotY(items[items.length - 1]);
       tlLine.style.top = tlFill.style.top = top + 'px';
