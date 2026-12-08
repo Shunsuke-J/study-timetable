@@ -201,67 +201,74 @@
     </div>
     <div class="now-row"><span class="now-chip"><span class="dot" aria-hidden="true"></span><span id="nowText">いま --:--</span></span></div>
     <div class="progress">
-      <div class="progress-head"><span>できたこと</span><span id="count">0 / 8</span></div>
-      <div class="bar" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="bar"><span id="barFill"></span></div>
+      <div class="progress-head"><span>できたこと</span><span id="count">0 / 9</span></div>
+      <div class="bar" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="bar"><span id="barFill"></span></div>
     </div>
   </section>
 
   <section class="list" id="list">
     <span class="tl-line" id="tlLine" aria-hidden="true"></span>
     <span class="tl-fill" id="tlFill" aria-hidden="true"></span>
-    <button class="item chem" id="t1" data-start="960" data-end="1080" aria-pressed="false">
+    <button class="item chem" id="c1" data-start="960" data-end="1020" aria-pressed="false">
       <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
-      <span class="text"><span class="time">16:00-18:00</span><span class="what"><b>化学</b>ワークを何周もして暗記（基本問題中心）</span></span>
+      <span class="text"><span class="time">16:00-17:00</span><span class="what"><b>化学基礎（1周目）</b>ワークを1周</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
-    <button class="item math" id="t2" data-start="1080" data-end="1140" aria-pressed="false">
+    <button class="item phys" id="p1" data-start="1020" data-end="1080" aria-pressed="false">
       <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
-      <span class="icon"><svg viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"/></svg></span>
-      <span class="text"><span class="time">18:00-19:00</span><span class="what"><b>数A（前半）</b>1周する</span></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg></span>
+      <span class="text"><span class="time">17:00-18:00</span><span class="what"><b>物理基礎（1周目）</b>ワークを1周</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
-    <button class="item food" id="t7" data-start="1140" data-end="1170" aria-pressed="false">
+    <button class="item eng" id="e1" data-start="1080" data-end="1140" aria-pressed="false">
+      <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/><path d="M9 8h6"/></svg></span>
+      <span class="text"><span class="time">18:00-19:00</span><span class="what"><b>英コミュ</b>L5 単語を覚える＋本文の内容を理解</span></span>
+      <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+
+    <button class="item food" id="f1" data-start="1140" data-end="1170" aria-pressed="false">
       <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 13h18a9 9 0 0 1-18 0z"/><path d="M8 9c0-2 2-2 2-4M12 9c0-2 2-2 2-4M16 9c0-2 2-2 2-4"/></svg></span>
       <span class="text"><span class="time">19:00-19:30</span><span class="what"><b>夕飯</b>しっかり食べる</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
-    <button class="item math" id="t8" data-start="1170" data-end="1200" aria-pressed="false">
+    <button class="item math" id="e2" data-start="1170" data-end="1200" aria-pressed="false">
       <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
-      <span class="icon"><svg viewBox="0 0 24 24"><path d="M17 5H7l6 7-6 7h10"/></svg></span>
-      <span class="text"><span class="time">19:30-20:00</span><span class="what"><b>数A（後半）</b>1周の続き</span></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span>
+      <span class="text"><span class="time">19:30-20:00</span><span class="what"><b>英コミュ（復習）</b>L5 の単語をもう一度チェック</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
-    <button class="item bath" id="t3" data-start="1200" data-end="1260" aria-pressed="false">
+    <button class="item bath" id="b1" data-start="1200" data-end="1260" aria-pressed="false">
       <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg></span>
       <span class="text"><span class="time">20:00-21:00</span><span class="what"><b>お風呂</b>ひと休み</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
-    <button class="item eng" id="t4" data-start="1260" data-end="1320" aria-pressed="false">
+    <button class="item eng" id="r1" data-start="1260" data-end="1320" aria-pressed="false">
       <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/><path d="M9 8h6"/></svg></span>
-      <span class="text"><span class="time">21:00-22:00</span><span class="what"><b>論表</b>L8</span></span>
+      <span class="text"><span class="time">21:00-22:00</span><span class="what"><b>論表</b>L5・L6</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
-    <button class="item phys" id="t5" data-start="1320" data-end="1380" aria-pressed="false">
-      <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
-      <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg></span>
-      <span class="text"><span class="time">22:00-23:00</span><span class="what"><b>物理</b>プリントを暗記</span></span>
-      <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
-    </button>
-
-    <button class="item chem" id="t6" data-start="1380" data-end="1440" aria-pressed="false">
+    <button class="item chem" id="c2" data-start="1320" data-end="1380" aria-pressed="false">
       <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
-      <span class="text"><span class="time">23:00-24:00</span><span class="what"><b>化学（追加）</b>ワークもう1周（覚えられなかった問題中心）</span></span>
+      <span class="text"><span class="time">22:00-23:00</span><span class="what"><b>化学基礎（2周目）</b>間違えた問題を中心にもう1周</span></span>
+      <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
+    </button>
+
+    <button class="item phys" id="p2" data-start="1380" data-end="1440" aria-pressed="false">
+      <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg></span>
+      <span class="text"><span class="time">23:00-24:00</span><span class="what"><b>物理基礎（2周目）</b>間違えた問題を中心にもう1周</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
   </section>
@@ -280,7 +287,7 @@
 
 <script>
   (function () {
-    var KEY = 'study-timetable-checks-v1';
+    var KEY = 'study-timetable-checks-v2';
     var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
     var count = document.getElementById('count');
     var bar = document.getElementById('bar');
