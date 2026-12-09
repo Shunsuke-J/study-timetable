@@ -18,6 +18,7 @@
     --row: #f4f5f8;
     --white: #ffffff;
     --chem: #22b07d;
+    --bio: #5cb82e;
     --math: #3f8cff;
     --eng: #ff9f2e;
     --phys: #a54df0;
@@ -123,6 +124,7 @@
   }
   .icon svg { width: 28px; height: 28px; stroke: var(--white); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .chem .icon { background: var(--chem); color: var(--chem); }
+  .bio  .icon { background: var(--bio);  color: var(--bio); }
   .math .icon { background: var(--math); color: var(--math); }
   .eng  .icon { background: var(--eng);  color: var(--eng); }
   .phys .icon { background: var(--phys); color: var(--phys); }
@@ -184,6 +186,9 @@
   .item:not(.is-now) .elapsed { display: none; }
   .legend { margin: 10px 6px 0; font-size: .75rem; color: var(--muted); }
   .legend span { color: #e0485f; font-weight: 700; }
+  .school { margin: 14px 6px 0; padding: 12px 14px; border-radius: 14px; background: var(--blue-soft); font-size: .85rem; }
+  .school b { display: block; font-family: var(--display); color: var(--blue-deep); margin-bottom: 4px; }
+  .school p { margin: 2px 0; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } .dot, .item.is-now .tl-dot { animation: none; } }
 </style>
 
@@ -209,10 +214,10 @@
   <section class="list" id="list">
     <span class="tl-line" id="tlLine" aria-hidden="true"></span>
     <span class="tl-fill" id="tlFill" aria-hidden="true"></span>
-    <button class="item chem" id="c1" data-start="960" data-end="1020" aria-pressed="false">
+    <button class="item bio" id="g1" data-start="960" data-end="1020" aria-pressed="false">
       <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
-      <span class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
-      <span class="text"><span class="time">16:00-17:00</span><span class="what"><b>化学基礎（1周目）</b>ワークを1周</span></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l8-8"/></svg></span>
+      <span class="text"><span class="time">16:00-17:00</span><span class="what"><b>生物基礎（1周目）</b>ワークを1周</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
@@ -226,7 +231,7 @@
     <button class="item eng" id="e1" data-start="1080" data-end="1140" aria-pressed="false">
       <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/><path d="M9 8h6"/></svg></span>
-      <span class="text"><span class="time">18:00-19:00</span><span class="what"><b>英コミュ</b>L5 単語を覚える＋本文の内容を理解</span></span>
+      <span class="text"><span class="time">18:00-19:00</span><span class="what"><b>英コミュ</b>単語を覚える＋本文の内容を理解</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
@@ -240,7 +245,7 @@
     <button class="item math" id="e2" data-start="1170" data-end="1200" aria-pressed="false">
       <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span>
-      <span class="text"><span class="time">19:30-20:00</span><span class="what"><b>英コミュ（復習）</b>L5 の単語をもう一度チェック</span></span>
+      <span class="text"><span class="time">19:30-20:00</span><span class="what"><b>英コミュ（説明の練習）</b>本文の内容を、声に出して説明してみる</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
@@ -254,14 +259,14 @@
     <button class="item eng" id="r1" data-start="1260" data-end="1320" aria-pressed="false">
       <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
       <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/><path d="M9 8h6"/></svg></span>
-      <span class="text"><span class="time">21:00-22:00</span><span class="what"><b>論表</b>L5・L6</span></span>
+      <span class="text"><span class="time">21:00-22:00</span><span class="what"><b>論表</b>L6・L7</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
-    <button class="item chem" id="c2" data-start="1320" data-end="1380" aria-pressed="false">
+    <button class="item bio" id="g2" data-start="1320" data-end="1380" aria-pressed="false">
       <span class="tl-dot" aria-hidden="true"></span><span class="now-badge">今ここ</span><span class="elapsed"></span>
-      <span class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
-      <span class="text"><span class="time">22:00-23:00</span><span class="what"><b>化学基礎（2周目）</b>間違えた問題を中心にもう1周</span></span>
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19l8-8"/></svg></span>
+      <span class="text"><span class="time">22:00-23:00</span><span class="what"><b>生物基礎（2周目）</b>間違えた問題を中心にもう1周</span></span>
       <span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>
     </button>
 
@@ -275,6 +280,8 @@
 
   <p class="done-msg" id="doneMsg" hidden>全部おわり！おつかれさま 🎉</p>
 
+  <div class="school"><b>学校でやること</b><p>現国：教科書の問題などを解く</p><p>古文：教科書の問題などを解く</p></div>
+
   <p class="legend"><span>赤い時間</span>＝時間が過ぎたのにチェックがついていないもの</p>
 
   <div class="tips">1時間ごとに5分休憩。暗記は寝る前にやると残りやすい。</div>
@@ -287,7 +294,7 @@
 
 <script>
   (function () {
-    var KEY = 'study-timetable-checks-v2';
+    var KEY = 'study-timetable-checks-v3';
     var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
     var count = document.getElementById('count');
     var bar = document.getElementById('bar');
